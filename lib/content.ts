@@ -386,7 +386,8 @@ export async function getSiteConfig(): Promise<SiteConfig> {
     ? {
         name: s.name,
         shortName: s.short_name,
-        url: s.url,
+        // The proxy, metadata and sitemap must use the same production origin.
+        url: fileSite.url,
         email: s.email,
         phone: s.phone,
         phoneHref: s.phone_href,

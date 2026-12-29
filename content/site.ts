@@ -3,7 +3,7 @@ import type { NavItem } from "@/lib/types";
 export const site = {
   name: "Jordan Marketing Consultants",
   shortName: "JMC",
-  url: "https://jordanmarketingconsultants.com",
+  url: "https://www.jordanmarketingconsultants.com",
   email: "wendell@jordanmarketingconsultants.com",
   phone: "(281) 989-0468",
   phoneHref: "tel:+12819890468",

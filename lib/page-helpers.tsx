@@ -16,6 +16,8 @@ export function buildMetadata(page: ResolvedPage): Metadata {
   return {
     title: page.seoTitle,
     description: page.metaDescription,
+    // Override the 404 fallback from the catch-all layout on published pages.
+    robots: { index: true, follow: true },
     alternates: { canonical: page.slug },
     openGraph: {
       title: page.seoTitle,

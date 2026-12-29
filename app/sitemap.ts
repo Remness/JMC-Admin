@@ -17,14 +17,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
 
   const entries: MetadataRoute.Sitemap = pages.map(({ slug }) => ({
-    url: `${site.url}${slug === "/" ? "" : slug}`,
+    url: `${site.url}${slug === "/" ? "/" : slug + "/"}`,
     lastModified,
     changeFrequency: "monthly",
     priority: slug === "/" ? 1 : 0.8,
   }));
 
   entries.push({
-    url: `${site.url}/contact`,
+    url: `${site.url}/contact/`,
     lastModified,
     changeFrequency: "monthly",
     priority: 0.7,
@@ -37,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    */
   for (const policy of publishedPolicies()) {
     entries.push({
-      url: `${site.url}${policy.slug}`,
+      url: `${site.url}${policy.slug}/`,
       lastModified,
       changeFrequency: "yearly",
       priority: 0.2,
@@ -48,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // unchanged post should not look freshly edited on every rebuild.
   for (const post of posts) {
     entries.push({
-      url: `${site.url}/resources/${post.slug}`,
+      url: `${site.url}/resources/${post.slug}/`,
       lastModified: new Date(post.updatedAt),
       changeFrequency: "yearly",
       priority: 0.6,

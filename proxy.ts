@@ -72,7 +72,9 @@ const CANONICAL_HOST = new URL(site.url).hostname.toLowerCase();
 
 /** Keep every preview and staging host out of search indexes. */
 function applyIndexingPolicy(response: NextResponse, request: NextRequest) {
-  if (request.nextUrl.hostname.toLowerCase() !== CANONICAL_HOST) {
+  // next start can construct nextUrl from the internal server address.
+  const host = request.headers.get("host")?.replace(/:\d+$/, "") ?? request.nextUrl.hostname;
+  if (host.toLowerCase() !== CANONICAL_HOST) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   }
   return response;
